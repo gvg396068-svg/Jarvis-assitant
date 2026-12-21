@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06152a"><title>JARVIS • iPad Assistant</title>
+<style>
+:root{--cyan:#68e8ff;--blue:#168bff;--line:#1b5b85;--panel:rgba(5,24,47,.88);--muted:#9bb9d2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 25%,#103c67 0,#071a32 42%,#020711 100%);color:#e9faff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #17496d;background:#031020;position:sticky;top:0;z-index:2}.logo{font-weight:800;letter-spacing:.22em;color:var(--cyan)}#state{font-size:10px;letter-spacing:.13em;color:#9adcf0}
+main{max-width:760px;margin:auto;padding:18px 15px 40px}.hero{text-align:center;padding:10px 0 20px}.orb{width:220px;height:220px;margin:0 auto 12px;position:relative;display:grid;place-items:center}.ring{position:absolute;border:1px solid #51dfff;border-radius:50%;box-shadow:0 0 20px #148bca66,inset 0 0 15px #148bca33}.a{inset:7px;border-style:dashed;animation:spin 20s linear infinite}.b{inset:25px;border-width:2px;animation:spin 14s linear infinite reverse}.c{inset:48px;border-color:#168bff}.core{width:105px;height:105px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#167eaa,#07365c 60%,#031528);border:1px solid #75edff;box-shadow:0 0 30px #12baff;color:white;font-size:35px;font-weight:200}.active .core{animation:pulse .8s infinite alternate}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{to{transform:scale(1.08);box-shadow:0 0 65px #50edff}}
+h1{font-size:22px;letter-spacing:.2em;font-weight:500;margin:0}.tag{font-size:11px;color:var(--muted);letter-spacing:.14em;margin-top:7px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;box-shadow:0 12px 32px #0004}.label{font-size:10px;color:var(--cyan);letter-spacing:.17em;margin-bottom:10px}.row{display:flex;gap:9px}.row>*{flex:1}button{background:linear-gradient(#0b5487,#073054);color:#eafaff;border:1px solid #2a8fbd;border-radius:11px;padding:13px 11px;font-size:14px;font-weight:650;min-height:46px;cursor:pointer}button.primary{background:linear-gradient(#078ac6,#07528a);border-color:#69eaff}button:disabled{opacity:.5}input{width:100%;padding:14px;border-radius:10px;border:1px solid #205a7d;background:#031426;color:white;font-size:16px;outline:none}.reply{min-height:48px;line-height:1.5;font-size:14px;color:#e6f9ff}.muted{font-size:12px;line-height:1.5;color:var(--muted)}.commands{display:grid;grid-template-columns:1fr 1fr;gap:9px}.commands button{text-align:left}.fileline{display:block;margin-top:9px;font-size:12px;color:#a7d6ec}video{display:none;width:100%;border-radius:12px;margin-top:10px;background:#000;max-height:260px}.warning{border-color:#805d28;background:#261d0b;color:#ffdf9b}.warning .muted{color:#f3d8a1}footer{text-align:center;font-size:10px;color:#6385a2;padding:18px}
+</style>
+</head>
+<body>
+<header><div class="logo">J.A.R.V.I.S.</div><div id="state">READY • LOCAL MODE</div></header>
+<main>
+<section class="hero"><div class="orb" id="orb"><i class="ring a"></i><i class="ring b"></i><i class="ring c"></i><div class="core">J</div></div><h1>AT YOUR SERVICE</h1><div class="tag">PERSONAL ASSISTANT • IPAD EDITION</div></section>
+<section class="card">
+<div class="label">VOICE CONTROL</div><div class="row"><button class="primary" id="mic">🎙 Speak</button><button id="voice">🔊 Test voice</button></div>
+<p class="muted">Tap Speak, allow microphone access if asked, then say a command. If voice recognition isn't supported in your Safari version, use the command box below.</p>
+<div class="label">HEARD</div><div class="muted" id="heard">Nothing yet.</div><div class="label" style="margin-top:12px">JARVIS RESPONSE</div><div class="reply" id="reply" aria-live="polite">Good evening. Systems are ready. What can I do for you?</div>
+</section>
+<section class="card"><div class="label">COMMAND CONSOLE</div><form id="form"><input id="cmd" autocomplete="off" placeholder="Type a command, e.g. what time is it?"><div style="height:9px"></div><button class="primary" style="width:100%">Execute</button></form>
+<div class="label" style="margin-top:17px">QUICK COMMANDS</div><div class="commands">
+<button data-cmd="What time is it?">◷ Tell me the time</button><button data-cmd="What is today's date?">▦ Today's date</button><button data-cmd="Open YouTube">▶ Open YouTube</button><button data-cmd="Open Google">⌕ Open Google</button><button data-cmd="Open ChatGPT">✧ Open ChatGPT</button><button data-cmd="Tell me a joke">☺ Tell me a joke</button><button data-cmd="What can you do?">? Help</button><button data-cmd="Open Apple Home">⌂ Open Home</button>
+</div></section>
+<section class="card"><div class="label">YOUR IPAD • PERMISSION-BASED TOOLS</div>
+<div class="row"><button id="pickfile">📁 Choose files</button><button id="pickphoto">🖼 Choose photos</button></div><input id="files" type="file" multiple hidden><input id="photos" type="file" accept="image/*" multiple hidden>
+<div class="muted" id="picked" style="margin-top:10px">No files selected. Choosing a file shares it with this page only; it is not uploaded.</div>
+<div class="row" style="margin-top:12px"><button id="cam">📷 Start camera</button><button id="stopcam">Stop camera</button></div><video id="video" autoplay playsinline></video>
+<div class="row" style="margin-top:12px"><button id="home">⌂ Apple Home</button><button id="reminders">✓ Reminders</button></div>
+<p class="muted">iPadOS protects personal data. A webpage cannot silently read your contacts, calendar, reminders, photos, or other apps. Use Apple's permission prompts and Shortcuts for those connections.</p>
+</section>
+<section class="card warning"><div class="label">HONEST LIMITATION</div><div class="muted">This version is a working local command assistant, not a connected general-purpose AI. It can run the built-in commands, speak replies, and request selected file/camera access. To answer open-ended questions like ChatGPT, it needs a secure AI service connection; putting a private API key inside a public webpage is unsafe.</div></section>
+<footer>JARVIS WEB • Your permissions remain under your control</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function speak(text){$('reply').textContent=text;if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.93;u.pitch=.82;speechSynthesis.speak(u)}}
+function openSite(url,msg){speak(msg);window.open(url,'_blank','noopener')}
+function execute(value){let q=value.trim().toLowerCase();if(!q)return;
+$('heard').textContent=value;
+if(q.includes('time'))speak('The time is '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.');
+else if(q.includes('date')||q.includes('day'))speak('Today is '+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.');
+else if(q.includes('hello')||q==='hi'||q.includes('good morning')||q.includes('good evening'))speak('Hello. JARVIS is online. How may I assist you?');
+else if(q.includes('your name'))speak('I am JARVIS, your personal iPad assistant.');
+else if(q.includes('joke'))speak('Why did the computer get cold? It left its Windows open.');
+else if(q.includes('what can you do')||q.includes('help'))speak('I can tell you the time and date, open selected websites, speak replies, accept typed commands, and request access to files, photos, and your camera. I cannot control every iPad app or access private data without supported Apple permissions.');
+else if(q.includes('open youtube'))openSite('https://www.youtube.com','Opening YouTube in a new tab.');
+else if(q.includes('open google'))openSite('https://www.google.com','Opening Google in a new tab.');
+else if(q.includes('open chatgpt'))openSite('https://chatgpt.com','Opening ChatGPT in a new tab.');
+else if(q.includes('open home')){speak('Trying to open Apple Home.');location.href='com.apple.home://';}
+else if(q.includes('open reminders')){speak('Trying to open Reminders.');location.href='x-apple-reminderkit://';}
+else speak('I do not have a connected AI brain yet, so I cannot answer that one. Try Help to hear what I can do.');
+}
+$('form').onsubmit=e=>{e.preventDefault();let v=$('cmd').value;$('cmd').value='';execute(v)};
+document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>execute(b.dataset.cmd));
+$('voice').onclick=()=>speak('JARVIS voice test. Good evening. I am at your service.');
+$('mic').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){speak('Speech recognition is not available in this browser. Please type your command instead.');return}let r=new SR();r.lang='en-GB';r.interimResults=false;$('state').textContent='LISTENING';$('orb').classList.add('active');$('mic').disabled=true;r.onresult=e=>execute(e.results[0][0].transcript);r.onerror=e=>speak('I could not hear that. Please try again or type your command.');r.onend=()=>{$('state').textContent='READY • LOCAL MODE';$('orb').classList.remove('active');$('mic').disabled=false};try{r.start()}catch(e){$('state').textContent='READY • LOCAL MODE';$('mic').disabled=false}};
+$('pickfile').onclick=()=>$('files').click();$('pickphoto').onclick=()=>$('photos').click();
+['files','photos'].forEach(id=>$(id).onchange=()=>{let list=[...$(id).files];$('picked').textContent=list.length?'Selected: '+list.map(f=>f.name).join(', '):'No files selected.';if(list.length)speak(list.length+' item'+(list.length===1?'':'s')+' selected. They remain on this device. You can now see their names here.')});
+let stream=null;$('cam').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});$('video').srcObject=stream;$('video').style.display='block';speak('Camera preview is active.')}catch(e){speak('Camera access was unavailable or not allowed.')}};$('stopcam').onclick=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('video').srcObject=null;$('video').style.display='none';speak('Camera stopped.')};
+$('home').onclick=()=>{speak('Opening Apple Home if installed.');location.href='com.apple.home://'};$('reminders').onclick=()=>{speak('Opening Reminders if supported.');location.href='x-apple-reminderkit://'};
+</script></body></html>
